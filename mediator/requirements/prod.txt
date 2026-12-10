@@ -32,7 +32,7 @@ easy-thumbnails==2.7.1
 django-auto-prefetching==0.1.10
 
 # Social login
-social-auth-core==4.1.0
+social-auth-core==6.2.0
 social-auth-app-django==5.6.0
 
 # Developer Tools
