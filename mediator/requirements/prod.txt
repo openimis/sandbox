@@ -33,11 +33,11 @@ django-auto-prefetching==0.1.10
 
 # Social login
 social-auth-core==4.1.0
-social-auth-app-django==4.0.0
+social-auth-app-django==5.6.0
 
 # Developer Tools
 ipython==7.24.0
-sentry-sdk==1.45.1
+ipython==8.10.0
 django-inlinecss==0.3.0
 
 # Static and Media Storage

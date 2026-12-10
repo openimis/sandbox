@@ -5,7 +5,7 @@ http:
       entryPoints: [https]
       service: openspp
       tls:
-    certResolver: letsencrypt
+        certResolver: letsencrypt
 
     bahmni:
       rule: Host(`bahmni.s2.openimis.org`)
@@ -28,10 +28,51 @@ http:
       tls:
         certResolver: letsencrypt
 
+    openimisdev:
+      rule: Host(`devopenimis.s2.openimis.org`)
+      entryPoints: [https]
+      service: openimisdev
+      tls:
+        certResolver: letsencrypt
+
+    docopenimisfhir:
+      rule: Host(`fhirdoc.s2.openimis.org`)
+      entryPoints: [https]
+      service: docopenimis
+      tls:
+       	certResolver: letsencrypt
+
+    docopenimisdci:
+      rule: Host(`dcidoc.s2.openimis.org`)
+      entryPoints: [https]
+      service: docopenimis
+      tls:
+        certResolver: letsencrypt
+
     openhimconsole:
       rule: Host(`openhim.s2.openimis.org`)
       entryPoints: [https]
       service: openhimconsole
+      tls:
+        certResolver: letsencrypt
+
+    cht:
+      rule: Host(`cht.s2.openimis.org`)
+      entryPoints: [https]
+      service: cht
+      tls:
+        certResolver: letsencrypt
+    glitchtip:
+      rule: Host(`glitchtip.s2.openimis.org`)
+      entryPoints: [https]
+      service: glitchtip
+      tls:
+        certResolver: letsencrypt
+        
+    mailpit:
+      rule: Host(`mailpit.s2.openimis.org`)
+      entryPoints: [https]
+      service: mailpit
       tls:
         certResolver: letsencrypt
 
@@ -58,11 +99,52 @@ http:
         servers:
           - url: http://192.168.11.230:80
 
+    openimisdev:
+      loadBalancer:
+        servers:
+          - url: http://192.168.11.81:80
+
+    docopenimis:
+      loadBalancer:
+        servers:
+          - url: http://192.168.11.82:80
+
     openhimconsole:
       loadBalancer:
         servers:
           - url: http://192.168.11.31:80
 
+    cht:
+      loadBalancer:
+        servers:
+          - url: https://192.168.11.122:443
+        passHostHeader: true
+        serversTransport: cht-transport
+
+    glitchtip:
+      loadBalancer:
+        servers:
+          - url: http://192.168.11.221:8000
+
+    mailpit:
+      loadBalancer:
+        servers:
+          - url: http://192.168.11.221:8025
+
   serversTransports:
     bahmni-transport:
       insecureSkipVerify: true
+    cht-transport:
+      insecureSkipVerify: true
+
+tcp:
+  routers:
+    postgres-hackathon:
+      rule: "HostSNI(`*`)"
+      entryPoints: [postgres-hackathon]
+      service: postgres-hackathon
+  services:
+    postgres-hackathon:
+      loadBalancer:
+        servers:
+          - address: "192.168.11.230:5432"
