@@ -5,7 +5,7 @@ http:
       entryPoints: [https]
       service: openspp
       tls:
-    certResolver: letsencrypt
+        certResolver: letsencrypt
 
     bahmni:
       rule: Host(`bahmni.s2.openimis.org`)
@@ -25,6 +25,27 @@ http:
       rule: Host(`openimis.s2.openimis.org`)
       entryPoints: [https]
       service: openimis
+      tls:
+        certResolver: letsencrypt
+
+    openimisdev:
+      rule: Host(`devopenimis.s2.openimis.org`)
+      entryPoints: [https]
+      service: openimisdev
+      tls:
+        certResolver: letsencrypt
+
+    docopenimisfhir:
+      rule: Host(`fhirdoc.s2.openimis.org`)
+      entryPoints: [https]
+      service: docopenimis
+      tls:
+       	certResolver: letsencrypt
+
+    docopenimisdci:
+      rule: Host(`dcidoc.s2.openimis.org`)
+      entryPoints: [https]
+      service: docopenimis
       tls:
         certResolver: letsencrypt
 
@@ -78,6 +99,16 @@ http:
         servers:
           - url: http://192.168.11.230:80
 
+    openimisdev:
+      loadBalancer:
+        servers:
+          - url: http://192.168.11.81:80
+
+    docopenimis:
+      loadBalancer:
+        servers:
+          - url: http://192.168.11.82:80
+
     openhimconsole:
       loadBalancer:
         servers:
@@ -105,3 +136,15 @@ http:
       insecureSkipVerify: true
     cht-transport:
       insecureSkipVerify: true
+
+tcp:
+  routers:
+    postgres-hackathon:
+      rule: "HostSNI(`*`)"
+      entryPoints: [postgres-hackathon]
+      service: postgres-hackathon
+  services:
+    postgres-hackathon:
+      loadBalancer:
+        servers:
+          - address: "192.168.11.230:5432"
