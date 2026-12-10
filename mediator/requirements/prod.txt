@@ -22,7 +22,7 @@ django-money==2.0
 # Rest apis
 djangorestframework==3.18.2
 djangorestframework-simplejwt==4.7.1
-Markdown==3.3.4
+Markdown==3.8.1
 drf-yasg==1.20.0
 django-filter==2.4.0
 django-cors-headers==3.7.0
