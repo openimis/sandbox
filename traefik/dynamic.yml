@@ -7,10 +7,45 @@ http:
       tls:
         certResolver: letsencrypt
 
+    bahmni:
+      rule: Host(`bahmni.s2.openimis.org`)
+      entryPoints: [https]
+      service: bahmni
+      tls:
+        certResolver: letsencrypt
+
+    odoo:
+      rule: Host(`odoo.s2.openimis.org`)
+      entryPoints: [https]
+      service: odoo
+      tls:
+        certResolver: letsencrypt
+
     openimis:
       rule: Host(`openimis.s2.openimis.org`)
       entryPoints: [https]
       service: openimis
+      tls:
+        certResolver: letsencrypt
+
+    openimisdev:
+      rule: Host(`devopenimis.s2.openimis.org`)
+      entryPoints: [https]
+      service: openimisdev
+      tls:
+        certResolver: letsencrypt
+
+    docopenimisfhir:
+      rule: Host(`fhirdoc.s2.openimis.org`)
+      entryPoints: [https]
+      service: docopenimis
+      tls:
+       	certResolver: letsencrypt
+
+    docopenimisdci:
+      rule: Host(`dcidoc.s2.openimis.org`)
+      entryPoints: [https]
+      service: docopenimis
       tls:
         certResolver: letsencrypt
 
@@ -21,10 +56,23 @@ http:
       tls:
         certResolver: letsencrypt
 
-    openhimcore:
-      rule: Host(`openhimcore.s2.openimis.org`)
+    cht:
+      rule: Host(`cht.s2.openimis.org`)
       entryPoints: [https]
-      service: openhimcore
+      service: cht
+      tls:
+        certResolver: letsencrypt
+    glitchtip:
+      rule: Host(`glitchtip.s2.openimis.org`)
+      entryPoints: [https]
+      service: glitchtip
+      tls:
+        certResolver: letsencrypt
+        
+    mailpit:
+      rule: Host(`mailpit.s2.openimis.org`)
+      entryPoints: [https]
+      service: mailpit
       tls:
         certResolver: letsencrypt
 
@@ -32,20 +80,71 @@ http:
     openspp:
       loadBalancer:
         servers:
-          - url: http://192.168.11.192:80
+          - url: http://192.168.11.192:17069
+
+    bahmni:
+      loadBalancer:
+        servers:
+          - url: https://192.168.11.192:443
+        passHostHeader: true
+        serversTransport: bahmni-transport
+
+    odoo:
+      loadBalancer:
+        servers:
+          - url: http://192.168.11.192:8069
 
     openimis:
       loadBalancer:
         servers:
           - url: http://192.168.11.230:80
 
+    openimisdev:
+      loadBalancer:
+        servers:
+          - url: http://192.168.11.81:80
+
+    docopenimis:
+      loadBalancer:
+        servers:
+          - url: http://192.168.11.82:80
+
     openhimconsole:
       loadBalancer:
         servers:
-          - url: http://192.168.11.31:9000
+          - url: http://192.168.11.31:80
 
-    openhimcore:
+    cht:
       loadBalancer:
         servers:
-          - url: http://192.168.11.31:8080
+          - url: https://192.168.11.122:443
+        passHostHeader: true
+        serversTransport: cht-transport
 
+    glitchtip:
+      loadBalancer:
+        servers:
+          - url: http://192.168.11.221:8000
+
+    mailpit:
+      loadBalancer:
+        servers:
+          - url: http://192.168.11.221:8025
+
+  serversTransports:
+    bahmni-transport:
+      insecureSkipVerify: true
+    cht-transport:
+      insecureSkipVerify: true
+
+tcp:
+  routers:
+    postgres-hackathon:
+      rule: "HostSNI(`*`)"
+      entryPoints: [postgres-hackathon]
+      service: postgres-hackathon
+  services:
+    postgres-hackathon:
+      loadBalancer:
+        servers:
+          - address: "192.168.11.230:5432"
